@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting...</title>
+  <style>
+    /* Minimal, clean styling */
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #333;
+      text-align: center;
+    }
+    .spinner {
+      margin-top: 20px;
+      width: 40px;
+      height: 40px;
+      border: 4px solid #ccc;
+      border-top-color: #007bff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const redirectMap = {
+        facebook: "https://your-facebook-redirect-link.com",
+        default: "https://t.me/your_telegram_channel"
+      };
+
+      // Utility function to check if referrer matches any known sources
+      function isFacebookReferrer(ref) {
+        if (!ref) return false;
+        const fbSources = ["facebook.com", "fb.com", "m.facebook.com", "l.facebook.com"];
+        return fbSources.some(src => ref.includes(src));
+      }
+
+      // Determine the redirect URL
+      const ref = document.referrer.toLowerCase();
+      const redirectURL = isFacebookReferrer(ref) ? redirectMap.facebook : redirectMap.default;
+
+      // Optional: slight delay to show message/spinner
+      setTimeout(() => {
+        window.location.replace(redirectURL); // replace avoids history entry
+      }, 800); // 0.8s delay
+    });
+  </script>
+</head>
+<body>
+  <div>
+    <h1>Redirecting you to the right place...</h1>
+    <div class="spinner"></div>
+    <p>If you are not redirected automatically, <a id="manual-link" href="#">click here</a>.</p>
+  </div>
+
+  <script>
+    // Fallback manual link
+    const manualLink = document.getElementById("manual-link");
+    const ref = document.referrer.toLowerCase();
+    manualLink.href = (ref.includes("facebook.com") || ref.includes("fb.com")) 
+      ? "https://your-facebook-redirect-link.com" 
+      : "https://t.me/your_telegram_channel";
+  </script>
+</body>
+</html>
